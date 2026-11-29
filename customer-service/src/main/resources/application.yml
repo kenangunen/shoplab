@@ -1,6 +1,10 @@
 spring:
   application:
     name: customer-service
+  jackson:
+    deserialization:
+      # DTO'da olmayan bir alan gelirse 400 dön (Kural 2: PATCH'te email reddedilir)
+      fail-on-unknown-properties: true
 
 server:
   port: 8081
