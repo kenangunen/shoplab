@@ -25,4 +25,51 @@
     <modules>
         <module>customer-service</module>
     </modules>
+
+    <!-- Tüm servislerin ortak bağımlılıkları: her modüle miras geçer -->
+    <dependencies>
+        <!-- Sadece derleme anında çalışır (getter vb. üretir); jar'a girmez -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Lombok'u annotation processor olarak açıkça tanıtır.
+                 Yeni JDK'lar classpath'teki processor'ları kendiliğinden çalıştırmıyor. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                            <version>${lombok.version}</version>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
+            </plugin>
+        </plugins>
+        <pluginManagement>
+            <plugins>
+                <!-- Servisler bu plugin'i tanımladığında ayar buradan gelir: Lombok çalışan jar'a girmez -->
+                <plugin>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-maven-plugin</artifactId>
+                    <configuration>
+                        <excludes>
+                            <exclude>
+                                <groupId>org.projectlombok</groupId>
+                                <artifactId>lombok</artifactId>
+                            </exclude>
+                        </excludes>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
 </project>
